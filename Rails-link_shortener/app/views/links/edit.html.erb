@@ -1,0 +1,51 @@
+<div class="max-w-md mx-auto">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-moss-900">Editar Link</h1>
+    <p class="mt-2 text-sm text-moss-600">Atualize a URL do seu link encurtado</p>
+  </div>
+
+  <%= form_with model: @link, local: true, class: "space-y-6" do |form| %>
+    <div>
+      <%= form.label :original_url, "URL Original", class: "block text-sm font-medium text-moss-700 mb-2" %>
+      <%= form.url_field :original_url, 
+          placeholder: "https://exemplo.com", 
+          class: "block w-full px-3 py-2 border border-moss-300 rounded-md shadow-sm placeholder-moss-400 focus:outline-none focus:ring-moss-500 focus:border-moss-500 sm:text-sm #{'border-moss-300 focus:ring-moss-500 focus:border-moss-500' if @link.errors[:original_url].any?}" %>
+      <% if @link.errors[:original_url].any? %>
+        <p class="mt-2 text-sm text-moss-600">
+          <%= @link.errors[:original_url].join(", ") %>
+        </p>
+      <% end %>
+    </div>
+
+    <div class="bg-moss-50 border border-moss-200 rounded-md p-4">
+      <h3 class="text-sm font-medium text-moss-700 mb-2">Link Encurtado</h3>
+      <p class="text-sm text-moss-600 font-mono">
+        <%= short_url(@link.short_code) %>
+      </p>
+      <p class="text-xs text-moss-500 mt-1">Este código não pode ser alterado</p>
+    </div>
+
+    <div class="flex space-x-3">
+      <%= form.submit "Atualizar Link", class: "flex-1 bg-moss-600 text-black px-4 py-2 rounded-md hover:bg-moss-700 focus:outline-none focus:ring-2 focus:ring-moss-500 focus:ring-offset-2 transition-colors duration-200" %>
+      <%= link_to "Cancelar", links_path, class: "flex-1 bg-moss-300 text-moss-700 px-4 py-2 rounded-md hover:bg-moss-400 focus:outline-none focus:ring-2 focus:ring-moss-500 focus:ring-offset-2 transition-colors duration-200 text-center" %>
+    </div>
+  <% end %>
+
+  <div class="mt-8 text-center">
+    <div class="bg-moss-50 border border-moss-200 rounded-md p-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-moss-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-moss-800">Atenção</h3>
+          <div class="mt-2 text-sm text-moss-700">
+            <p>Ao alterar a URL, o link encurtado continuará funcionando, mas apontará para a nova URL.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

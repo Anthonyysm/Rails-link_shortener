@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-moss-50: #f7f8f7;
+  --color-moss-100: #e8ebe8;
+  --color-moss-200: #d1d9d1;
+  --color-moss-300: #b4c1b4;
+  --color-moss-400: #8fa38f;
+  --color-moss-500: #6b806b;
+  --color-moss-600: #556655;
+  --color-moss-700: #455045;
+  --color-moss-800: #3a423a;
+  --color-moss-900: #2f352f;
+}

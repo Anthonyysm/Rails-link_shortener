@@ -1,0 +1,77 @@
+<div class="max-w-2xl mx-auto">
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-moss-900">Detalhes do Link</h1>
+    <p class="mt-2 text-sm text-moss-600">Informações completas sobre seu link encurtado</p>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg p-6 space-y-6">
+    <!-- URL Original -->
+    <div>
+      <h3 class="text-sm font-medium text-moss-700 mb-2">URL Original</h3>
+      <div class="bg-moss-50 border border-moss-200 rounded-md p-3">
+        <p class="text-sm text-moss-900 break-all">
+          <%= @link.original_url %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Link Encurtado -->
+    <div>
+      <h3 class="text-sm font-medium text-moss-700 mb-2">Link Encurtado</h3>
+      <div class="bg-moss-50 border border-moss-200 rounded-md p-3">
+        <p class="text-sm text-moss-900 font-mono break-all">
+          <%= short_url(@link.short_code) %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Código Curto -->
+    <div>
+      <h3 class="text-sm font-medium text-moss-700 mb-2">Código Curto</h3>
+      <div class="bg-moss-50 border border-moss-200 rounded-md p-3">
+        <p class="text-sm text-moss-900 font-mono">
+          <%= @link.short_code %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Data de Criação -->
+    <div>
+      <h3 class="text-sm font-medium text-moss-700 mb-2">Criado em</h3>
+      <div class="bg-moss-50 border border-moss-200 rounded-md p-3">
+        <p class="text-sm text-moss-900">
+          <%= @link.created_at.strftime("%d/%m/%Y às %H:%M") %>
+        </p>
+      </div>
+    </div>
+
+    <!-- Ações -->
+    <div class="flex space-x-3 pt-4 border-t border-gray-200">
+      <%= link_to "Editar", edit_link_path(@link), class: "flex-1 bg-moss-600 text-black px-4 py-2 rounded-md hover:bg-moss-700 focus:outline-none focus:ring-2 focus:ring-moss-500 focus:ring-offset-2 transition-colors duration-200 text-center" %>
+      <%= link_to "Voltar", links_path, class: "flex-1 bg-moss-600 text-black px-4 py-2 rounded-md hover:bg-moss-700 focus:outline-none focus:ring-2 focus:ring-moss-500 focus:ring-offset-2 transition-colors duration-200 text-center" %>
+    </div>
+  </div>
+
+  <!-- Dicas de Uso -->
+  <div class="mt-8">
+    <div class="bg-green-50 border border-green-200 rounded-md p-4">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <svg class="h-5 w-5 text-moss-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-moss-800">Como usar</h3>
+          <div class="mt-2 text-sm text-moss-700">
+            <ul class="list-disc list-inside space-y-1">
+              <li>Copie o link encurtado acima</li>
+              <li>Cole em qualquer lugar onde você queira compartilhar</li>
+              <li>Quando alguém clicar, será redirecionado para a URL original</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

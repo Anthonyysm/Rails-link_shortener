@@ -1,0 +1,28 @@
+<h1 class="text-2xl font-bold mb-6">Criar Conta</h1>
+
+<%= form_with model: @user, url: sign_up_path, local: true, class: "space-y-4" do |form| %>
+  <div>
+    <%= form.label :email_address, class: "block text-sm font-medium" %>
+    <%= form.email_field :email_address, class: "mt-1 block w-full border rounded px-3 py-2" %>
+    <%= form.object.errors.full_messages_for(:email_address).join(", ") %>
+  </div>
+
+  <div>
+    <%= form.label :password, class: "block text-sm font-medium" %>
+    <%= form.password_field :password, class: "mt-1 block w-full border rounded px-3 py-2" %>
+    <%= form.object.errors.full_messages_for(:password).join(", ") %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, class: "block text-sm font-medium" %>
+    <%= form.password_field :password_confirmation, class: "mt-1 block w-full border rounded px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= form.submit "Cadastrar", class: "bg-blue-600 text-black px-4 py-2 rounded hover:bg-blue-700" %>
+  </div>
+<% end %>
+
+<p class="mt-4 text-sm">
+  Já tem conta? <%= link_to "Entrar", new_session_path, class: "text-blue-600 underline" %>
+</p>
